@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Выгодные банковские карты</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f2f7;
+      --white: #ffffff;
+      --text: #111827;
+      --sub: #6b7280;
+      --radius: 20px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      padding: 72px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(124,58,237,.35) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(59,130,246,.2) 0%, transparent 50%);
+    }
+    .hero > * { position: relative; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.8);
+      font-size: .7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      opacity: .75;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ─── MAIN ─── */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+    .section-label span {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 4px 14px;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--sub);
+      white-space: nowrap;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, #d1d5db, transparent);
+    }
+
+    /* ─── GRID ─── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+      margin-bottom: 64px;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      transition: transform .22s ease, box-shadow .22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,.13);
+    }
+
+    .card-top {
+      padding: 28px 26px 22px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      min-height: 120px;
+    }
+    .card-top::after {
+      content: '';
+      position: absolute;
+      right: -30px; bottom: -50px;
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      pointer-events: none;
+    }
+    .card-top::before {
+      content: '';
+      position: absolute;
+      right: 30px; top: -30px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      pointer-events: none;
+    }
+    .card-bank {
+      font-size: .72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: .8;
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      position: relative;
+    }
+    .card-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      border-radius: 30px;
+      font-size: .7rem;
+      padding: 3px 10px;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .card-body {
+      padding: 22px 26px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .features {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 0;
+      font-size: .875rem;
+      color: var(--sub);
+      border-bottom: 1px solid #f3f4f6;
+      line-height: 1.45;
+    }
+    .features li:last-child { border-bottom: none; }
+    .features li::before {
+      content: '✓';
+      color: #10b981;
+      font-weight: 800;
+      font-size: .85rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .92rem;
+      letter-spacing: .3px;
+      transition: opacity .18s, transform .1s;
+    }
+    .btn:hover { opacity: .88; transform: scale(.99); }
+
+    .legal {
+      font-size: .68rem;
+      color: #9ca3af;
+      margin-top: 11px;
+      line-height: 1.5;
+    }
+    .erid {
+      font-size: .62rem;
+      color: #d1d5db;
+      margin-top: 5px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #111827;
+      color: rgba(255,255,255,.4);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: .78rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <div class="hero-badge">РЕКЛАМА</div>
+  <h1>Банковские карты<br>с выгодными условиями</h1>
+  <p>Выберите карту, оформите онлайн и получите её бесплатно</p>
+</header>
+
+<main>
+
+  <!-- ════ ДЕБЕТОВЫЕ ════ -->
+  <div class="section-label">Дебетовые карты <span>3 предложения</span></div>
+  <div class="grid">
+
+    <!-- Урал Сиб -->
+    <div class="card">
+      <div class="card-top" style="background: linear-gradient(135deg, #1e3a8a, #3b82f6)">
+        <div class="card-bank">Урал Сиб</div>
+        <div class="card-title">Дебетовая карта</div>
+        <span class="card-badge">Дебетовая</span>
+      </div>
+      <div class="card-body">
+        <ul class="features">
+          <li>Бесплатный выпуск и доставка</li>
+          <li>Кэшбэк на покупки</li>
+          <li>Оформление полностью онлайн</li>
+          <li>Доступ к переводам и оплате</li>
+        </ul>
+        <a href="https://trk.ppdu.ru/click?uid=227022&oid=2490&erid=Kra23VjGY"
+           target="_blank" rel="noopener" class="btn" style="background: #2563eb">
+          Оформить карту →
+        </a>
+        <div class="erid">Реклама · Erid: Kra23VjGY</div>
+      </div>
+    </div>
+
+    <!-- Фора Банк -->
+    <div class="card">
+      <div class="card-top" style="background: linear-gradient(135deg, #0c4a6e, #0ea5e9)">
+        <div class="card-bank">Фора Банк</div>
+        <div class="card-title">Дебетовая карта</div>
+        <span class="card-badge">Дебетовая</span>
+      </div>
+      <div class="card-body">
+        <ul class="features">
+          <li>Бесплатный выпуск карты</li>
+          <li>Кэшбэк на все покупки</li>
+          <li>Снятие наличных без комиссии</li>
+          <li>Быстрое оформление за 5 минут</li>
+        </ul>
+        <a href="https://trk.ppdu.ru/click?uid=227022&oid=1182&erid=2SDnjeLQiFt"
+           target="_blank" rel="noopener" class="btn" style="background: #0ea5e9">
+          Оформить карту →
+        </a>
+        <div class="erid">Реклама · Erid: 2SDnjeLQiFt</div>
+      </div>
+    </div>
+
+    <!-- Ак Барс -->
+    <div class="card">
+      <div class="card-top" style="background: linear-gradient(135deg, #064e3b, #059669)">
+        <div class="card-bank">Ак Барс Банк</div>
+        <div class="card-title">Дебетовая карта</div>
+        <span class="card-badge">Дебетовая</span>
+      </div>
+      <div class="card-body">
+        <ul class="features">
+          <li>Бесплатный выпуск карты</li>
+          <li>Выгодный кэшбэк на покупки</li>
+          <li>Удобное мобильное приложение</li>
+          <li>Быстрое одобрение онлайн</li>
+        </ul>
+        <a href="https://trk.ppdu.ru/click?uid=227022&oid=1513&erid=2SDnjduAK6q"
+           target="_blank" rel="noopener" class="btn" style="background: #059669">
+          Оформить карту →
+        </a>
+        <div class="erid">Реклама · Erid: 2SDnjduAK6q</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════ КРЕДИТНЫЕ ════ -->
+  <div class="section-label">Кредитные карты <span>3 предложения</span></div>
+  <div class="grid">
+
+    <!-- Т-Банк Платинум -->
+    <div class="card">
+      <div class="card-top" style="background: linear-gradient(135deg, #18181b, #3f3f46)">
+        <div class="card-bank">Т-Банк</div>
+        <div class="card-title">Кредитная карта Платинум</div>
+        <span class="card-badge">Кредитная</span>
+      </div>
+      <div class="card-body">
+        <ul class="features">
+          <li>Лимит до 1 000 000 ₽</li>
+          <li>55 дней без % на покупки</li>
+          <li>120 дней без % на погашение кредитов</li>
+          <li>Рассрочка до 12 месяцев</li>
+          <li>Переводы до 50 000 ₽/мес бесплатно</li>
+          <li>Бесплатная доставка сегодня — нужен только паспорт</li>
+        </ul>
+        <a href="https://trk.ppdu.ru/click?uid=227022&oid=1692&erid=2SDnjcyz7NY"
+           target="_blank" rel="noopener" class="btn" style="background: #18181b">
+          Оформить карту →
+        </a>
+        <div class="legal">АО «ТБанк» · ИНН 7710140679</div>
+        <div class="erid">Реклама · Erid: 2SDnjcyz7NY</div>
+      </div>
+    </div>
+
+    <!-- ВТБ -->
+    <div class="card">
+      <div class="card-top" style="background: linear-gradient(135deg, #003087, #009FDF)">
+        <div class="card-bank">ВТБ</div>
+        <div class="card-title">Кредитная карта</div>
+        <span class="card-badge">Кредитная</span>
+      </div>
+      <div class="card-body">
+        <ul class="features">
+          <li>Один из крупнейших банков России</li>
+          <li>Широкий кредитный лимит</li>
+          <li>Выгодные условия использования</li>
+          <li>Оформление онлайн, доставка бесплатно</li>
+        </ul>
+        <a href="https://trk.ppdu.ru/click?uid=227022&oid=1089&erid=2SDnjeGCc2T"
+           target="_blank" rel="noopener" class="btn" style="background: #009FDF">
+          Оформить карту →
+        </a>
+        <div class="legal">
+          Оценивайте свои финансовые возможности и риски.
+          Изучите все условия кредита (займа) на
+          vtb.ru/personal/karty/kreditnye/vozmozhnosti
+        </div>
+        <div class="erid">Реклама · Erid: 2SDnjeGCc2T</div>
+      </div>
+    </div>
+
+    <!-- Ренессанс 115 дней -->
+    <div class="card">
+      <div class="card-top" style="background: linear-gradient(135deg, #7c2d12, #f97316)">
+        <div class="card-bank">Ренессанс Банк</div>
+        <div class="card-title">115 дней без %</div>
+        <span class="card-badge">Кредитная</span>
+      </div>
+      <div class="card-body">
+        <ul class="features">
+          <li>115 дней без % на все покупки в первый месяц</li>
+          <li>55 дней без % начиная со второго месяца</li>
+          <li>Лимит до 600 000 ₽</li>
+          <li>Бесплатное снятие наличных в банкоматах банка</li>
+          <li>Для граждан РФ от 20 до 70 лет</li>
+        </ul>
+        <a href="https://trk.ppdu.ru/click?uid=227022&oid=1883&erid=2SDnjdFo9iJ"
+           target="_blank" rel="noopener" class="btn" style="background: #f97316">
+          Оформить карту →
+        </a>
+        <div class="legal">Необходима кредитная история. Без текущих просрочек.</div>
+        <div class="erid">Реклама · Erid: 2SDnjdFo9iJ</div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>РЕКЛАМА · Финансовые продукты банков-партнёров</p>
+  <p>Оценивайте свои финансовые возможности и риски перед оформлением кредитных продуктов.</p>
+  <p style="margin-top:8px; font-size:.7rem; opacity:.5">
+    Изучайте полные условия на официальных сайтах банков.
+  </p>
+</footer>
+
+</body>
+</html>
